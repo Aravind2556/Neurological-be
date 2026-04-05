@@ -4,10 +4,16 @@ const Mongoose = require('mongoose');
 const Session = require('express-session');
 const AuthRouter = require('./routes/AuthRouter');
 const MongoDbSession = require('connect-mongodb-session')(Session);
+const ThinkSpeakFeedsRouter = require('./routes/ThinkSpeakFeeds');
+const HandTermore = require('./routes/HandTremorDetection');
+const VitalParameter = require('./routes/VitalParameter');
+const SpeechRouter = require('./routes/SpeechRouter');
+const EyeBlinkRoter = require('./routes/EyeBlinkRouter');
+const GetAverage = require('./routes/GetAverage');
 require('dotenv').config();
 
 const app = Express();
-const port = process.env.Port || 4000;   
+const port = process.env.Port || 4000;    
 
 app.use(cors({
     origin: ['http://localhost:3000', 'http://localhost:3001', 'https://sv4khplh-3000.inc1.devtunnels.ms'],
@@ -48,3 +54,9 @@ app.use(Session({
 }))
 
 app.use(AuthRouter)
+app.use(ThinkSpeakFeedsRouter)
+app.use(HandTermore)
+app.use(VitalParameter)
+app.use(SpeechRouter)
+app.use(EyeBlinkRoter)
+app.use(GetAverage)

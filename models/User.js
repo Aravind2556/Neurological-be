@@ -9,6 +9,6 @@ const userSchema = mongoose.Schema({
     password: {type: String, required: true}
 })
 
-const userModel = mongoose.model('san-ats-v1-user', userSchema)
+const userModel = mongoose.model('users', userSchema)
  
 module.exports = userModel
